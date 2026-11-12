@@ -1,0 +1,56 @@
+# Silicon Labs Project Configuration Tools: slcp, v0, Component selection file.
+project_name: rail_soc_tone_generator
+label: rail_soc_tone_generator
+description: >
+  RAIL bare-metal application, generated from the RAIL - SoC Empty example.
+category: RAIL Examples
+quality: production
+package: rail_sdk_sample_app
+
+sdk:
+  vendor: silabs
+  id: simplicity_sdk
+  version: 2026.6.2
+
+component:
+  - id: EFR32MG24B310F1536IM48
+  - id: brd2601b
+  - id: radio_config_simple_rail_singlephy
+  - id: sl_main
+  - id: clock_manager
+  - id: device_init
+  - id: board_control
+  - id: sl_rail_util_init
+    instance: [inst0]
+  - id: sl_rail_util_compatible_pa
+  - id: mpu
+  - id: code_classification
+
+include:
+  - path: .
+    file_list:
+      - path: app_init.h
+      - path: app_process.h
+
+source:
+  - path: app_init.c
+  - path: app_process.c
+
+readme:
+  - path: readme.md
+
+configuration:
+  - name: SL_STACK_SIZE
+    value: 2048
+  - name: SL_RAIL_UTIL_INIT_EVENT_CONFIG_UNSCHEDULED_INST0_ENABLE
+    value: 1
+  - name: SL_RAIL_UTIL_INIT_EVENT_CONFIG_SCHEDULED_INST0_ENABLE
+    value: 1
+  - name: SL_RAIL_UTIL_INIT_EVENT_SCHEDULER_STATUS_INST0_ENABLE
+    value: 1
+  - name: SL_RAIL_UTIL_INIT_EVENT_CAL_NEEDED_INST0_ENABLE
+    value: 1
+
+toolchain_settings:
+  - option: optimize
+    value: debug
