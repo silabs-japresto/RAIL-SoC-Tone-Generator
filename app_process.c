@@ -35,6 +35,8 @@
 #include "sl_rail.h"
 #include "sl_rail_util_init.h"
 #include "sl_code_classification.h"
+#include "tone_generator.h"
+#include "app_cli.h"
 
 #if defined(SL_CATALOG_KERNEL_PRESENT)
 #include "app_task_init.h"
@@ -64,15 +66,9 @@
  *****************************************************************************/
 void app_process_action(void)
 {
-  // this handle is used to interact with the RAIL library
-  sl_rail_handle_t rail_handle = sl_rail_util_get_handle(SL_RAIL_UTIL_HANDLE_INST0);
-  (void) rail_handle;
-
-  ///////////////////////////////////////////////////////////////////////////
-  // Put your application code here!                                       //
-  // This is called infinitely.                                            //
-  // Do not call blocking functions from here!                             //
-  ///////////////////////////////////////////////////////////////////////////
+  // Handle serial commands, then advance any running sweep.
+  app_cli_process();
+  tone_process();
 }
 
 /******************************************************************************
@@ -81,13 +77,9 @@ void app_process_action(void)
 SL_CODE_RAM void sl_rail_util_on_event(sl_rail_handle_t rail_handle, sl_rail_events_t events)
 {
   (void) rail_handle;
-  (void) events;
 
-  ///////////////////////////////////////////////////////////////////////////
-  // Put your RAIL event handling here!                                    //
-  // This is called from ISR context.                                      //
-  // Do not call blocking functions from here!                             //
-  ///////////////////////////////////////////////////////////////////////////
+  // This is called from ISR context: only record what happened.
+  tone_on_rail_event(events);
 
 #if defined(SL_CATALOG_KERNEL_PRESENT)
   app_task_notify();

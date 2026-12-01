@@ -68,6 +68,14 @@
 // [PRS.SYNCH3]$
 
 // $[GPIO]
+// GPIO SWV on PA03
+#ifndef GPIO_SWV_PORT                           
+#define GPIO_SWV_PORT                            SL_GPIO_PORT_A
+#endif
+#ifndef GPIO_SWV_PIN                            
+#define GPIO_SWV_PIN                             3
+#endif
+
 // [GPIO]$
 
 // $[TIMER0]
@@ -125,6 +133,22 @@
 // [I2C0]$
 
 // $[EUSART0]
+// EUSART0 RX on PA06
+#ifndef EUSART0_RX_PORT                         
+#define EUSART0_RX_PORT                          SL_GPIO_PORT_A
+#endif
+#ifndef EUSART0_RX_PIN                          
+#define EUSART0_RX_PIN                           6
+#endif
+
+// EUSART0 TX on PA05
+#ifndef EUSART0_TX_PORT                         
+#define EUSART0_TX_PORT                          SL_GPIO_PORT_A
+#endif
+#ifndef EUSART0_TX_PIN                          
+#define EUSART0_TX_PIN                           5
+#endif
+
 // [EUSART0]$
 
 // $[PTI]

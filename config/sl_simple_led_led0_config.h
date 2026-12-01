@@ -1,13 +1,9 @@
 /***************************************************************************//**
- * @brief RAIL Configuration
- * @details
- *   WARNING: Auto-Generated Radio Config Header  -  DO NOT EDIT
- *   Radio Configurator Version: 2602.5.0
- *   RAIL Adapter Version: 2.4.33
- *   RAIL Compatibility: 2.x
+ * @file
+ * @brief Simple Led Driver Configuration
  *******************************************************************************
  * # License
- * <b>Copyright 2025 Silicon Laboratories Inc. www.silabs.com</b>
+ * <b>Copyright 2019 Silicon Laboratories Inc. www.silabs.com</b>
  *******************************************************************************
  *
  * SPDX-License-Identifier: Zlib
@@ -32,19 +28,34 @@
  *
  ******************************************************************************/
 
-#ifndef __RAIL_CONFIG_H__
-#define __RAIL_CONFIG_H__
+#ifndef SL_SIMPLE_LED_LED0_CONFIG_H
+#define SL_SIMPLE_LED_LED0_CONFIG_H
 
-#include <stdint.h>
-#include "rail_types.h"
+// <<< Use Configuration Wizard in Context Menu >>>
 
-#define PROTOCOL_ACCELERATION_BUFFER protocolAccelerationBuffer
-extern uint32_t protocolAccelerationBuffer[];
+// <h> Simple LED configuration
+// <o SL_SIMPLE_LED_LED0_POLARITY>
+// <SL_SIMPLE_LED_POLARITY_ACTIVE_LOW=> Active low
+// <SL_SIMPLE_LED_POLARITY_ACTIVE_HIGH=> Active high
+// <i> Default: SL_SIMPLE_LED_POLARITY_ACTIVE_HIGH
+#define SL_SIMPLE_LED_LED0_POLARITY SL_SIMPLE_LED_POLARITY_ACTIVE_LOW
+// </h> end led configuration
 
-#define RADIO_CONFIG_XTAL_FREQUENCY 39000000UL
+// <<< end of configuration section >>>
 
-#define RAIL0_CHANNEL_GROUP_1_PHY_STUDIO_2450M_2GFSK_1MBPS_500K
-#define RAIL0_CHANNEL_GROUP_1_PROFILE_BASE
-extern const RAIL_ChannelConfig_t *channelConfigs[];
+// <<< sl:start pin_tool >>>
 
-#endif // __RAIL_CONFIG_H__
+// <gpio> SL_SIMPLE_LED_LED0
+// $[GPIO_SL_SIMPLE_LED_LED0]
+#ifndef SL_SIMPLE_LED_LED0_PORT                 
+#define SL_SIMPLE_LED_LED0_PORT                  SL_GPIO_PORT_D
+#endif
+#ifndef SL_SIMPLE_LED_LED0_PIN                  
+#define SL_SIMPLE_LED_LED0_PIN                   2
+#endif
+// [GPIO_SL_SIMPLE_LED_LED0]$
+
+// <<< sl:end pin_tool >>>
+
+#endif // SL_SIMPLE_LED_LED0_CONFIG_H
+

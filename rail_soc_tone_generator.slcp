@@ -2,7 +2,11 @@
 project_name: rail_soc_tone_generator
 label: rail_soc_tone_generator
 description: >
-  RAIL bare-metal application, generated from the RAIL - SoC Empty example.
+  Bench test signal source for the bt_soc_channel_scan_freertos channel scanner.
+  Transmits a constant tone (CW) or a PN9-modulated stream on any of the 40 BLE
+  RF channels, sweeps channel ranges, or imitates a Wi-Fi or 802.15.4 channel,
+  controlled by simple text commands over the VCOM port.
+  Based on the RAIL - SoC Empty example.
 category: RAIL Examples
 quality: production
 package: rail_sdk_sample_app
@@ -15,7 +19,6 @@ sdk:
 component:
   - id: EFR32MG24B310F1536IM48
   - id: brd2601b
-  - id: radio_config_simple_rail_singlephy
   - id: sl_main
   - id: clock_manager
   - id: device_init
@@ -24,6 +27,10 @@ component:
     instance: [inst0]
   - id: sl_rail_util_compatible_pa
   - id: mpu
+  - id: iostream_recommended_stream
+  - id: iostream_retarget_stdio
+  - id: simple_led
+    instance: [led0]
   - id: code_classification
 
 include:
@@ -31,10 +38,14 @@ include:
     file_list:
       - path: app_init.h
       - path: app_process.h
+      - path: app_cli.h
+      - path: tone_generator.h
 
 source:
   - path: app_init.c
   - path: app_process.c
+  - path: app_cli.c
+  - path: tone_generator.c
 
 readme:
   - path: readme.md
@@ -42,13 +53,20 @@ readme:
 configuration:
   - name: SL_STACK_SIZE
     value: 2048
-  - name: SL_RAIL_UTIL_INIT_EVENT_CONFIG_UNSCHEDULED_INST0_ENABLE
+  # Use RAIL's built-in BLE 1 Mbps PHY: RAIL channel k = 2402 + 2k MHz, the
+  # same channel plan as the channel scanner.
+  - name: SL_RAIL_UTIL_INIT_PROTOCOLS_INST0_ENABLE
     value: 1
-  - name: SL_RAIL_UTIL_INIT_EVENT_CONFIG_SCHEDULED_INST0_ENABLE
+  - name: SL_RAIL_UTIL_INIT_PROTOCOL_INST0_DEFAULT
+    value: SL_RAIL_UTIL_PROTOCOL_BLE_1MBPS
+  # Calibrations (e.g. VCO after temperature changes) are run by tone_generator.c.
+  - name: SL_RAIL_UTIL_INIT_CALIBRATIONS_INST0_ENABLE
     value: 1
-  - name: SL_RAIL_UTIL_INIT_EVENT_SCHEDULER_STATUS_INST0_ENABLE
+  - name: SL_RAIL_UTIL_INIT_CALIBRATION_TEMPERATURE_NOTIFY_INST0_ENABLE
     value: 1
-  - name: SL_RAIL_UTIL_INIT_EVENT_CAL_NEEDED_INST0_ENABLE
+  - name: SL_RAIL_UTIL_INIT_CALIBRATION_ONETIME_NOTIFY_INST0_ENABLE
+    value: 1
+  - name: SL_BOARD_ENABLE_VCOM
     value: 1
 
 toolchain_settings:

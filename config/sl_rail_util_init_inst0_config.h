@@ -92,7 +92,7 @@
 
 // <e SL_RAIL_UTIL_INIT_PROTOCOLS_INST0_ENABLE> Protocol Configuration
 // <i> Default: 0
-#define SL_RAIL_UTIL_INIT_PROTOCOLS_INST0_ENABLE 0
+#define SL_RAIL_UTIL_INIT_PROTOCOLS_INST0_ENABLE 1
 // <h> Radio Configuration
 // <o SL_RAIL_UTIL_INIT_PROTOCOL_INST0_DEFAULT> Default Radio Configuration
 // <SL_RAIL_UTIL_PROTOCOL_PROPRIETARY=> Proprietary (use rail_config.c/h)
@@ -116,14 +116,14 @@
 
 // <e SL_RAIL_UTIL_INIT_CALIBRATIONS_INST0_ENABLE> Calibration Configuration
 // <i> Default: 0
-#define SL_RAIL_UTIL_INIT_CALIBRATIONS_INST0_ENABLE 0
+#define SL_RAIL_UTIL_INIT_CALIBRATIONS_INST0_ENABLE 1
 // <h> Calibration Notifications
 // <q SL_RAIL_UTIL_INIT_CALIBRATION_TEMPERATURE_NOTIFY_INST0_ENABLE> Enable Temperature Calibration Notifications (RAIL_EVENT_CAL_NEEDED radio event issued when temperature calibrations needed, for example VCO calibration)
 // <i> Default: 0
-#define SL_RAIL_UTIL_INIT_CALIBRATION_TEMPERATURE_NOTIFY_INST0_ENABLE 0
+#define SL_RAIL_UTIL_INIT_CALIBRATION_TEMPERATURE_NOTIFY_INST0_ENABLE 1
 // <q SL_RAIL_UTIL_INIT_CALIBRATION_ONETIME_NOTIFY_INST0_ENABLE> Enable One-time Calibration Notifications (RAIL_EVENT_CAL_NEEDED radio event issued when one-time calibrations needed, for example IR calibration)
 // <i> Default: 0
-#define SL_RAIL_UTIL_INIT_CALIBRATION_ONETIME_NOTIFY_INST0_ENABLE 0
+#define SL_RAIL_UTIL_INIT_CALIBRATION_ONETIME_NOTIFY_INST0_ENABLE 1
 // </h>
 // </e>
 
